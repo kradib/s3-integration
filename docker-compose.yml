@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - CLOUD_AWS_REGION=${CLOUD_AWS_REGION:-us-east-1}
+      - APP_S3_BUCKET=${APP_S3_BUCKET:-pastebin}
+      - APP_S3_FOLDER=${APP_S3_FOLDER:-texts}
+      - APP_S3_ENDPOINT_OVERRIDE=${APP_S3_ENDPOINT_OVERRIDE:-http://localstack:4566}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-test}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-test}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+    depends_on:
+      - localstack
+
+  localstack:
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEBUG=1
+    volumes:
+      - ./.localstack:/var/lib/localstack

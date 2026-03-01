@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: s3integration
+
+cloud:
+  aws:
+    region: us-east-1
+
+app:
+  s3:
+    bucket: your-bucket-name
+    folder: texts
+    # Set to http://localhost:4566 when using LocalStack; leave blank for real AWS
+    endpoint-override: ""
