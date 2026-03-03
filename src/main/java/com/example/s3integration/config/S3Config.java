@@ -24,10 +24,10 @@ public class S3Config {
     public S3Client s3Client() {
         var builder = S3Client.builder()
                 .region(Region.of(region))
-                .credentialsProvider(DefaultCredentialsProvider.create())
-                .serviceConfiguration(S3Configuration.builder()
-                        .pathStyleAccessEnabled(true) // needed for LocalStack/endpoint override to avoid bucket virtual-host DNS
-                        .build());
+                .credentialsProvider(DefaultCredentialsProvider.create());
+//                .serviceConfiguration(S3Configuration.builder()
+                        //.pathStyleAccessEnabled(true) // needed for LocalStack/endpoint override to avoid bucket virtual-host DNS
+//                        .build());
 
         if (StringUtils.hasText(endpointOverride)) {
             builder = builder.endpointOverride(URI.create(endpointOverride));
