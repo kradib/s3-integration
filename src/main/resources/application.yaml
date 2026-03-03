@@ -8,7 +8,7 @@ cloud:
 
 app:
   s3:
-    bucket: your-bucket-name
+    bucket: pastebin-pratham
     folder: texts
     # Set to http://localhost:4566 when using LocalStack; leave blank for real AWS
     endpoint-override: ""
